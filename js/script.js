@@ -5,6 +5,7 @@ const CONFIG = {
   mensagens: {
     comprar:   "Oi! Vim pelo site do Zêlo Desapego 💖 Quero ver o que tem disponível pra comprar.",
     desapegar: "Oi! Vim pelo site do Zêlo Desapego. Tenho um produto pra desapegar e queria enviar pra vocês.",
+    grupo: "Oi! Vim pelo site da Zêlo Desapego e gostaria de pedir acesso ao grupo do WhatsApp.",
     procuro:   "Oi! Vim pelo site do Zêlo Desapego. Estou procurando um produto específico, pode me ajudar a garimpar?"
   }
 };
@@ -37,6 +38,7 @@ function abrirMenu(abrir) {
   menu.classList.toggle("is-open", abrir);
   toggle.classList.toggle("is-open", abrir);
   toggle.setAttribute("aria-expanded", String(abrir));
+  toggle.setAttribute("aria-label", abrir ? "Fechar menu" : "Abrir menu");
   overlay.hidden = !abrir;
   document.body.style.overflow = abrir ? "hidden" : "";
 }
@@ -44,6 +46,16 @@ function abrirMenu(abrir) {
 toggle.addEventListener("click", () => abrirMenu(!menu.classList.contains("is-open")));
 overlay.addEventListener("click", () => abrirMenu(false));
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => abrirMenu(false)));
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menu.classList.contains("is-open")) {
+    abrirMenu(false);
+    toggle.focus();
+  }
+});
+window.matchMedia("(max-width: 760px)").addEventListener("change", event => {
+  if (!event.matches && menu.classList.contains("is-open")) abrirMenu(false);
+});
 
 const cards = document.querySelectorAll(".card[data-category]");
 const categoryControls = document.querySelectorAll("[data-category]:not(.card)");
@@ -63,29 +75,24 @@ categoryControls.forEach(control => control.addEventListener("click", () => {
 
 const campaign = document.getElementById("campaign");
 const campaignSlides = [...document.querySelectorAll(".campaign__slide")];
-const campaignDots = [...campaign.querySelectorAll("[data-slide]")];
+const campaignStatus = document.getElementById("campaignStatus");
 let currentSlide = 0;
 
 function showCampaign(index) {
   currentSlide = (index + campaignSlides.length) % campaignSlides.length;
   campaignSlides.forEach((slide, position) => { slide.hidden = position !== currentSlide; });
-  campaignDots.forEach((dot, position) => {
-    dot.setAttribute("aria-current", String(position === currentSlide));
-  });
-  document.getElementById("campaignStatus").textContent =
-    campaignDots[currentSlide].getAttribute("aria-label");
+  campaignStatus.textContent = campaignSlides[currentSlide].getAttribute("aria-label");
 }
 
-campaignDots.forEach(dot => dot.addEventListener("click", () => showCampaign(Number(dot.dataset.slide))));
 campaign.querySelectorAll("[data-slide-direction]").forEach(button => {
   button.addEventListener("click", () => showCampaign(currentSlide + Number(button.dataset.slideDirection)));
 });
 campaign.addEventListener("keydown", event => {
   if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
-  const wasOnDot = campaignDots.includes(document.activeElement);
+  const wasOnSlide = document.activeElement === campaignSlides[currentSlide];
   showCampaign(currentSlide + (event.key === "ArrowRight" ? 1 : -1));
-  if (wasOnDot) campaignDots[currentSlide].focus();
+  if (wasOnSlide) campaignSlides[currentSlide].focus({ preventScroll: true });
 });
 
 let touchStart;
@@ -97,9 +104,13 @@ campaign.addEventListener("touchend", event => {
   if (!touchStart) return;
   const dx = event.changedTouches[0].clientX - touchStart.clientX;
   const dy = event.changedTouches[0].clientY - touchStart.clientY;
-  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showCampaign(currentSlide + (dx < 0 ? 1 : -1));
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) {
+    if (event.cancelable) event.preventDefault();
+    showCampaign(currentSlide + (dx < 0 ? 1 : -1));
+  }
   touchStart = null;
-}, { passive: true });
+}, { passive: false });
+campaign.addEventListener("touchcancel", () => { touchStart = null; });
 
 const journeys = document.querySelectorAll("[data-journey]");
 journeys.forEach(button => button.addEventListener("click", () => {
