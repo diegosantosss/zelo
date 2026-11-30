@@ -35,7 +35,7 @@ zelo-desapego/
 
 ## Notas
 
-- O carrossel fica entre a vitrine e as instruções de compra e desapego. Em `index.html`, troque a imagem, o texto alternativo e o link do primeiro banner para atualizar a campanha sazonal. Os banners de economia e desapego ocupam as posições fixas.
+- O carrossel fica logo abaixo do cabeçalho. Em `index.html`, troque a imagem, o texto alternativo e o link do primeiro banner para atualizar a campanha sazonal. Os banners de economia e desapego ocupam as posições fixas.
 - Todos os botões de compra/desapego já abrem o WhatsApp com mensagem pronta.
 - Botão verde flutuante fixo no canto inferior direito.
 - Menu hambúrguer funcional no mobile, com overlay e swipe no carrossel.

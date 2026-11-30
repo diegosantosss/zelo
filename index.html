@@ -38,6 +38,41 @@
     </div>
   </header>
 
+  <section class="promotions" id="destaques" aria-label="Destaques da Zêlo">
+    <div class="container">
+      <div class="campaign" id="campaign">
+        <div class="campaign__slides">
+          <!-- Troque apenas este primeiro banner quando mudar a campanha sazonal. -->
+          <div class="campaign__slide campaign__slide--season">
+            <img src="assets/img/natal.webp" alt="Especial de Natal. O fim de ano chegou com preços incríveis!" fetchpriority="high" width="1600" height="533" />
+            <a class="btn campaign__action" href="#vitrine" data-category="all">Garimpar presentes</a>
+          </div>
+          <div class="campaign__slide campaign__slide--economy" hidden>
+            <img src="assets/img/economia.webp" alt="Achados seminovos por até 70% menos que o preço de uma peça nova." loading="lazy" />
+            <a class="btn campaign__action" href="#vitrine" data-category="all">Ver os achados</a>
+          </div>
+          <div class="campaign__slide campaign__slide--sell" hidden>
+            <img src="assets/img/desapego.webp" alt="Tem algo parado em casa? Desapega com a Zêlo." loading="lazy" />
+            <a class="btn campaign__action" href="#" data-wa="desapegar">Quero desapegar</a>
+          </div>
+          <div class="cart-scene" aria-hidden="true">
+            <img id="cartMascot" alt="" data-src="assets/img/mascote-carrinho.webp" />
+          </div>
+        </div>
+        <div class="campaign__controls">
+          <button type="button" data-slide-direction="-1" aria-label="Banner anterior">‹</button>
+          <div class="campaign__dots" aria-label="Escolher banner">
+            <button type="button" data-slide="0" aria-label="Natal" aria-current="true"></button>
+            <button type="button" data-slide="1" aria-label="Economia" aria-current="false"></button>
+            <button type="button" data-slide="2" aria-label="Desapego" aria-current="false"></button>
+          </div>
+          <button type="button" data-slide-direction="1" aria-label="Próximo banner">›</button>
+        </div>
+        <p class="screen-reader-only" id="campaignStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="hero">
     <div class="hero__glow" aria-hidden="true"></div>
     <div class="container hero__grid">
@@ -70,9 +105,6 @@
         <span class="doll__bubble">Bora garimpar? 💕</span>
       </div>
 
-      <div class="cart-scene" aria-hidden="true">
-        <img id="cartMascot" alt="" data-src="assets/img/mascote-carrinho.webp" />
-      </div>
     </div>
   </section>
 
@@ -141,38 +173,6 @@
           <p>Me conta o que você procura que eu garimpo pra você.</p>
           <a href="#" class="btn btn--primary btn--sm" data-wa="procuro">Fazer um pedido</a>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="promotions" id="destaques" aria-label="Destaques da Zêlo">
-    <div class="container">
-      <div class="campaign" id="campaign">
-        <div class="campaign__slides">
-          <!-- Troque apenas este primeiro banner quando mudar a campanha sazonal. -->
-          <div class="campaign__slide campaign__slide--season">
-            <img src="assets/img/natal.webp" alt="Especial de Natal. O fim de ano chegou com preços incríveis!" loading="lazy" />
-            <a class="btn campaign__action" href="#vitrine" data-category="all">Garimpar presentes</a>
-          </div>
-          <div class="campaign__slide campaign__slide--economy" hidden>
-            <img src="assets/img/economia.webp" alt="Achados seminovos por até 70% menos que o preço de uma peça nova." loading="lazy" />
-            <a class="btn campaign__action" href="#vitrine" data-category="all">Ver os achados</a>
-          </div>
-          <div class="campaign__slide campaign__slide--sell" hidden>
-            <img src="assets/img/desapego.webp" alt="Tem algo parado em casa? Desapega com a Zêlo." loading="lazy" />
-            <a class="btn campaign__action" href="#" data-wa="desapegar">Quero desapegar</a>
-          </div>
-        </div>
-        <div class="campaign__controls">
-          <button type="button" data-slide-direction="-1" aria-label="Banner anterior">‹</button>
-          <div class="campaign__dots" aria-label="Escolher banner">
-            <button type="button" data-slide="0" aria-label="Natal" aria-current="true"></button>
-            <button type="button" data-slide="1" aria-label="Economia" aria-current="false"></button>
-            <button type="button" data-slide="2" aria-label="Desapego" aria-current="false"></button>
-          </div>
-          <button type="button" data-slide-direction="1" aria-label="Próximo banner">›</button>
-        </div>
-        <p class="screen-reader-only" id="campaignStatus" role="status"></p>
       </div>
     </div>
   </section>
