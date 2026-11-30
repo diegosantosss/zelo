@@ -29,10 +29,6 @@ document.querySelectorAll("[data-wa-display]").forEach(el => {
   el.textContent = CONFIG.whatsappDisplay;
 });
 
-document.querySelectorAll(".card[data-wa]").forEach(card => {
-  card.addEventListener("click", () => window.open(linkWhats(card.dataset.wa, card.dataset.produto), "_blank", "noopener"));
-});
-
 const toggle = document.getElementById("menuToggle");
 const menu = document.getElementById("menu");
 const overlay = document.getElementById("menuOverlay");
@@ -49,47 +45,82 @@ toggle.addEventListener("click", () => abrirMenu(!menu.classList.contains("is-op
 overlay.addEventListener("click", () => abrirMenu(false));
 menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => abrirMenu(false)));
 
-const track = document.getElementById("carouselTrack");
-const slides = track ? Array.from(track.children) : [];
-const dotsWrap = document.getElementById("carouselDots");
-let atual = 0;
-let timer;
+const cards = document.querySelectorAll(".card[data-category]");
+const categoryControls = document.querySelectorAll("[data-category]:not(.card)");
+categoryControls.forEach(control => control.addEventListener("click", () => {
+  const selected = control.dataset.category;
+  let count = 0;
+  cards.forEach(card => {
+    card.hidden = selected !== "all" && card.dataset.category !== selected;
+    if (!card.hidden) count += 1;
+  });
+  document.querySelectorAll("button[data-category]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.category === selected));
+  });
+  document.getElementById("filterStatus").textContent =
+    count === 1 ? "1 achado na vitrine." : `${count} achados na vitrine.`;
+}));
 
-function irPara(i) {
-  atual = (i + slides.length) % slides.length;
-  slides.forEach(s => s.style.transform = `translateX(-${atual * 100}%)`);
-  dotsWrap.querySelectorAll("button").forEach((d, idx) => d.classList.toggle("is-active", idx === atual));
+const campaign = document.getElementById("campaign");
+const campaignSlides = [...document.querySelectorAll(".campaign__slide")];
+const campaignDots = [...campaign.querySelectorAll("[data-slide]")];
+let currentSlide = 0;
+
+function showCampaign(index) {
+  currentSlide = (index + campaignSlides.length) % campaignSlides.length;
+  campaignSlides.forEach((slide, position) => { slide.hidden = position !== currentSlide; });
+  campaignDots.forEach((dot, position) => {
+    dot.setAttribute("aria-current", String(position === currentSlide));
+  });
+  document.getElementById("campaignStatus").textContent =
+    campaignDots[currentSlide].getAttribute("aria-label");
 }
 
-if (slides.length) {
-  slides.forEach((_, i) => {
-    const b = document.createElement("button");
-    b.setAttribute("aria-label", `Ir para o destaque ${i + 1}`);
-    b.addEventListener("click", () => { irPara(i); reiniciar(); });
-    dotsWrap.appendChild(b);
+campaignDots.forEach(dot => dot.addEventListener("click", () => showCampaign(Number(dot.dataset.slide))));
+campaign.querySelectorAll("[data-slide-direction]").forEach(button => {
+  button.addEventListener("click", () => showCampaign(currentSlide + Number(button.dataset.slideDirection)));
+});
+campaign.addEventListener("keydown", event => {
+  if (!["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  event.preventDefault();
+  const wasOnDot = campaignDots.includes(document.activeElement);
+  showCampaign(currentSlide + (event.key === "ArrowRight" ? 1 : -1));
+  if (wasOnDot) campaignDots[currentSlide].focus();
+});
+
+let touchStart;
+campaign.addEventListener("touchstart", event => {
+  const { clientX, clientY } = event.touches[0];
+  touchStart = { clientX, clientY };
+}, { passive: true });
+campaign.addEventListener("touchend", event => {
+  if (!touchStart) return;
+  const dx = event.changedTouches[0].clientX - touchStart.clientX;
+  const dy = event.changedTouches[0].clientY - touchStart.clientY;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showCampaign(currentSlide + (dx < 0 ? 1 : -1));
+  touchStart = null;
+}, { passive: true });
+
+const journeys = document.querySelectorAll("[data-journey]");
+journeys.forEach(button => button.addEventListener("click", () => {
+  journeys.forEach(control => {
+    const active = control === button;
+    control.setAttribute("aria-pressed", String(active));
+    document.getElementById(control.getAttribute("aria-controls")).hidden = !active;
   });
+}));
 
-  document.getElementById("nextBtn").addEventListener("click", () => { irPara(atual + 1); reiniciar(); });
-  document.getElementById("prevBtn").addEventListener("click", () => { irPara(atual - 1); reiniciar(); });
-
-  function auto() { timer = setInterval(() => irPara(atual + 1), 5000); }
-  function reiniciar() { clearInterval(timer); auto(); }
-
-  irPara(0);
-  auto();
-
-  const carousel = document.getElementById("carousel");
-  carousel.addEventListener("mouseenter", () => clearInterval(timer));
-  carousel.addEventListener("mouseleave", auto);
-
-  let x0 = null;
-  track.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true });
-  track.addEventListener("touchend", e => {
-    if (x0 === null) return;
-    const dx = e.changedTouches[0].clientX - x0;
-    if (Math.abs(dx) > 40) { irPara(atual + (dx < 0 ? 1 : -1)); reiniciar(); }
-    x0 = null;
-  }, { passive: true });
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+const cartMascot = document.getElementById("cartMascot");
+let cartPlayed = false;
+try { cartPlayed = sessionStorage.getItem("zelo-cart-seen") === "1"; } catch {}
+if (!cartPlayed && !reducedMotion.matches) {
+  cartMascot.addEventListener("load", () => {
+    if (window.scrollY > 100 || reducedMotion.matches) return;
+    cartMascot.parentElement.classList.add("is-rolling");
+    try { sessionStorage.setItem("zelo-cart-seen", "1"); } catch {}
+  }, { once: true });
+  cartMascot.src = cartMascot.dataset.src;
 }
 
 const reel = document.getElementById("reel");
@@ -137,6 +168,7 @@ const palavras = document.querySelectorAll(".switch__word");
 if (palavras.length) {
   let p = 0;
   setInterval(() => {
+    if (reducedMotion.matches) return;
     palavras[p].classList.remove("is-on");
     p = (p + 1) % palavras.length;
     palavras[p].classList.add("is-on");

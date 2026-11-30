@@ -6,9 +6,8 @@
   <title>Zêlo Desapego — Hoje você vai apegar ou desapegar?</title>
   <meta name="description" content="Desapego com curadoria e carinho: moda feminina, calçados, bolsas, relógios e utilidades. Do A ao Z, sempre tem algo esperando por você." />
 
-  <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="icon" type="image/png" href="assets/img/favicon-256.png" />
-  <link rel="apple-touch-icon" href="assets/img/favicon-256.png" />
+  <link rel="icon" type="image/png" href="assets/img/monograma.png" />
+  <link rel="apple-touch-icon" href="assets/img/monograma.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -16,12 +15,13 @@
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
-<body>
+<body id="topo">
 
-  <header class="site-header" id="topo">
+  <header class="site-header">
     <div class="nav container">
       <a href="#topo" class="nav__logo" aria-label="Zêlo Desapego — início">
-        <img src="assets/img/logo.png" alt="Zêlo Desapego" />
+        <img src="assets/img/monograma.png" alt="" />
+        <span>Zêlo <small>Desapego</small></span>
       </a>
 
       <nav class="nav__links" id="menu">
@@ -44,19 +44,23 @@
 
       <div class="hero__text">
         <p class="eyebrow">Desapego com zelo · do A ao Z</p>
-        <h1 class="hero__title">Hoje você vai<br><span class="switch" id="switch">
+        <h1 class="hero__title" aria-label="Hoje você vai apegar ou desapegar?">Hoje você vai<br><span class="switch" id="switch" aria-hidden="true">
             <span class="switch__word is-on" data-word="apegar">apegar</span>
             <span class="switch__word" data-word="desapegar">desapegar</span>
           </span>?</h1>
         <p class="hero__sub"> Calçados, bolsas, relógios e utilidades escolhidos a dedo — qualidade de verdade por um preço que cabe no bolso. Cada peça encontra o dono certo.</p>
 
         <div class="hero__actions">
-          <a href="#" class="btn btn--primary" data-wa="comprar">Quero comprar</a>
+          <a href="#vitrine" class="btn btn--primary" data-category="all">Ver os achados</a>
           <a href="#" class="btn btn--ghost" data-wa="desapegar">Quero desapegar</a>
         </div>
 
         <ul class="hero__tags">
-          <li>Moda</li><li>Calçados</li><li>Bolsas</li><li>Relógios</li><li>Eletro</li>
+          <li><a href="#vitrine" data-category="moda">Moda</a></li>
+          <li><a href="#vitrine" data-category="calcados">Calçados</a></li>
+          <li><a href="#vitrine" data-category="bolsas">Bolsas</a></li>
+          <li><a href="#vitrine" data-category="relogios">Relógios</a></li>
+          <li><a href="#vitrine" data-category="eletro">Eletro</a></li>
         </ul>
       </div>
 
@@ -66,6 +70,9 @@
         <span class="doll__bubble">Bora garimpar? 💕</span>
       </div>
 
+      <div class="cart-scene" aria-hidden="true">
+        <img id="cartMascot" alt="" data-src="assets/img/mascote-carrinho.webp" />
+      </div>
     </div>
   </section>
 
@@ -77,48 +84,57 @@
         <p class="section__lead">Do look completo ao eletrodoméstico que faltava na cozinha. Toque numa peça e chame no WhatsApp pra garantir a sua.</p>
       </header>
 
+      <div class="filters" aria-label="Filtrar a vitrine">
+        <button type="button" data-category="all" aria-pressed="true">Todos</button>
+        <button type="button" data-category="moda" aria-pressed="false">Moda</button>
+        <button type="button" data-category="calcados" aria-pressed="false">Calçados</button>
+        <button type="button" data-category="bolsas" aria-pressed="false">Bolsas</button>
+        <button type="button" data-category="relogios" aria-pressed="false">Relógios</button>
+        <button type="button" data-category="eletro" aria-pressed="false">Eletro</button>
+      </div>
+      <p class="screen-reader-only" id="filterStatus" role="status"></p>
       <div class="cards">
-        <article class="card" data-wa="produto" data-produto="Bolsa cinza estruturada">
+        <article class="card" data-category="bolsas">
           <div class="card__img"><img src="assets/img/estoque02/bolsacinza.jpeg" alt="Bolsa cinza estruturada" loading="lazy" /></div>
           <h3>Bolsa cinza estruturada</h3>
           <p>Neutra, elegante e combina com tudo. Couro cuidado e alça firme.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Bolsa cinza estruturada" aria-label="Tenho interesse em Bolsa cinza estruturada">Tenho interesse →</a>
         </article>
-        <article class="card" data-wa="produto" data-produto="Smartphone seminovo">
+        <article class="card" data-category="eletro">
           <div class="card__img"><img src="assets/img/estoque02/celular.jpeg" alt="Smartphone seminovo testado" loading="lazy" /></div>
           <h3>Smartphone seminovo</h3>
           <p>Testado, limpo e pronto pra usar. Tecnologia que cabe no bolso.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Smartphone seminovo" aria-label="Tenho interesse em Smartphone seminovo">Tenho interesse →</a>
         </article>
-        <article class="card" data-wa="produto" data-produto="Geladeira">
+        <article class="card" data-category="eletro">
           <div class="card__img"><img src="assets/img/estoque02/geladeira.jpeg" alt="Geladeira revisada e higienizada" loading="lazy" /></div>
           <h3>Geladeira</h3>
           <p>Gela de verdade e sem susto na conta. Higienizada e revisada.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Geladeira" aria-label="Tenho interesse em Geladeira">Tenho interesse →</a>
         </article>
-        <article class="card" data-wa="produto" data-produto="Micro-ondas">
+        <article class="card" data-category="eletro">
           <div class="card__img"><img src="assets/img/estoque02/microondas.jpeg" alt="Micro-ondas funcionando" loading="lazy" /></div>
           <h3>Micro-ondas</h3>
           <p>Aquece a correria do dia a dia. Funcionando redondinho.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Micro-ondas" aria-label="Tenho interesse em Micro-ondas">Tenho interesse →</a>
         </article>
-        <article class="card" data-wa="produto" data-produto="Relógio">
+        <article class="card" data-category="relogios">
           <div class="card__img"><img src="assets/img/estoque02/relogio.jpeg" alt="Relógio com pulseira ajustada" loading="lazy" /></div>
           <h3>Relógio</h3>
           <p>O detalhe que fecha o look. Pulseira ajustada e em dia.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Relógio" aria-label="Tenho interesse em Relógio">Tenho interesse →</a>
         </article>
-         <article class="card" data-wa="produto" data-produto="Tênis">
-          <div class="card__img"><img src="assets/img/estoque02/tenis.jpeg" alt="" loading="lazy" />Este tênis apresenta um design contemporâneo com uma paleta de cores versátil</div>
+        <article class="card" data-category="calcados">
+          <div class="card__img"><img src="assets/img/estoque02/tenis.jpeg" alt="Tênis branco com detalhes em marrom" loading="lazy" /></div>
           <h3>Tênis</h3>
-          <p>unindo a base branca com painéis em marrom e um toque de brilho dourado..</p>
-          <span class="card__link">Tenho interesse →</span>
+          <p>Base branca com detalhes em marrom e um toque de brilho dourado.</p>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Tênis" aria-label="Tenho interesse em Tênis">Tenho interesse →</a>
         </article>
-         <article class="card" data-wa="produto" data-produto="Relógio">
+        <article class="card" data-category="moda">
           <div class="card__img"><img src="assets/img/estoque02/roupas.jpeg" alt="O equilíbrio perfeito entre o chique e o casual" loading="lazy" /></div>
           <h3>Roupas</h3>
           <p>Começando o dia com a sofisticação de um bom casaco e o conforto que a gente ama.</p>
-          <span class="card__link">Tenho interesse →</span>
+          <a href="#" class="card__link" data-wa="produto" data-produto="Roupas" aria-label="Tenho interesse em Roupas">Tenho interesse →</a>
         </article>
         <article class="card card--cta">
           <h3>Não achou?</h3>
@@ -129,17 +145,54 @@
     </div>
   </section>
 
+  <section class="promotions" id="destaques" aria-label="Destaques da Zêlo">
+    <div class="container">
+      <div class="campaign" id="campaign">
+        <div class="campaign__slides">
+          <!-- Troque apenas este primeiro banner quando mudar a campanha sazonal. -->
+          <div class="campaign__slide campaign__slide--season">
+            <img src="assets/img/natal.webp" alt="Especial de Natal. O fim de ano chegou com preços incríveis!" loading="lazy" />
+            <a class="btn campaign__action" href="#vitrine" data-category="all">Garimpar presentes</a>
+          </div>
+          <div class="campaign__slide campaign__slide--economy" hidden>
+            <img src="assets/img/economia.webp" alt="Achados seminovos por até 70% menos que o preço de uma peça nova." loading="lazy" />
+            <a class="btn campaign__action" href="#vitrine" data-category="all">Ver os achados</a>
+          </div>
+          <div class="campaign__slide campaign__slide--sell" hidden>
+            <img src="assets/img/desapego.webp" alt="Tem algo parado em casa? Desapega com a Zêlo." loading="lazy" />
+            <a class="btn campaign__action" href="#" data-wa="desapegar">Quero desapegar</a>
+          </div>
+        </div>
+        <div class="campaign__controls">
+          <button type="button" data-slide-direction="-1" aria-label="Banner anterior">‹</button>
+          <div class="campaign__dots" aria-label="Escolher banner">
+            <button type="button" data-slide="0" aria-label="Natal" aria-current="true"></button>
+            <button type="button" data-slide="1" aria-label="Economia" aria-current="false"></button>
+            <button type="button" data-slide="2" aria-label="Desapego" aria-current="false"></button>
+          </div>
+          <button type="button" data-slide-direction="1" aria-label="Próximo banner">›</button>
+        </div>
+        <p class="screen-reader-only" id="campaignStatus" role="status"></p>
+      </div>
+    </div>
+  </section>
+
   <section class="steps section">
     <div class="container">
       <header class="section__head">
         <p class="eyebrow">Simples assim</p>
         <h2>Comprar (ou desapegar) é fácil</h2>
       </header>
+      <div class="filters" aria-label="O que você quer fazer?">
+        <button type="button" data-journey="buy" aria-pressed="true" aria-controls="journeyBuy">Comprar</button>
+        <button type="button" data-journey="sell" aria-pressed="false" aria-controls="journeySell">Desapegar</button>
+      </div>
+      <div id="journeyBuy">
       <ol class="steps__list">
         <li>
           <span class="steps__num">Z</span>
           <h3>Escolhe</h3>
-          <p>Você vê os achados no grupo do WhatsApp e no Instagram.</p>
+          <p>Explore a vitrine e escolha o que chamou sua atenção.</p>
         </li>
         <li>
           <span class="steps__num">Z</span>
@@ -149,9 +202,19 @@
         <li>
           <span class="steps__num">Z</span>
           <h3>Recebe</h3>
-          <p>Seu produto chega e a próxima cliente já tá de olho no seu desapego.</p>
+          <p>Receba a peça conforme a entrega combinada.</p>
         </li>
       </ol>
+      <a class="btn btn--primary journey-action" href="#vitrine" data-category="all">Ver os achados</a>
+      </div>
+      <div id="journeySell" hidden>
+        <ol class="steps__list">
+          <li><span class="steps__num">1</span><h3>Separe a peça</h3><p>Tire fotos e conte em que estado ela está.</p></li>
+          <li><span class="steps__num">2</span><h3>Chame no WhatsApp</h3><p>Mande as fotos e os detalhes para a Zêlo.</p></li>
+          <li><span class="steps__num">3</span><h3>Combine os próximos passos</h3><p>A Zêlo conversa com você sobre a peça e orienta como seguir.</p></li>
+        </ol>
+        <a class="btn btn--primary journey-action" href="#" data-wa="desapegar">Enviar minha peça</a>
+      </div>
     </div>
   </section>
 
@@ -233,7 +296,10 @@
   <footer class="footer" id="contato">
     <div class="container footer__grid">
       <div class="footer__brand">
-        <img src="assets/img/logo.png" alt="Zêlo Desapego" />
+        <a href="#topo" class="footer__logo" aria-label="Zêlo Desapego — voltar ao início">
+          <img src="assets/img/monograma.png" alt="" />
+          <span>Zêlo <small>Desapego</small></span>
+        </a>
         <p>Desapego com zelo, do A ao Z. Moda, acessórios e utilidades com curadoria e preço justo.</p>
       </div>
 
